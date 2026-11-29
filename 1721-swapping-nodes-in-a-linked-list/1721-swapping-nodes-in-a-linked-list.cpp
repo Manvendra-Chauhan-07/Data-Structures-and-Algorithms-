@@ -12,47 +12,39 @@ class Solution {
 public:
     ListNode* swapNodes(ListNode* head, int k) {
         
+        //This Solution is of 2-Pass.
+
         if(head==nullptr){
             return head;
         }
+
         if(head->next==nullptr){
             return head;
         }
 
+        int count = 0;
+
+        ListNode *traverse = head;
+
+        while(traverse){
+            count++;
+            traverse = traverse->next;
+        }
+
         ListNode *starting = head;
+        ListNode *ending = head;
 
         for(int i=1;i<k;i++){
             starting = starting->next;
         }
 
-        ListNode *current = head;
-        ListNode *previous = nullptr;
-
-        while(current){
-            ListNode *future = current->next;
-            current->next = previous;
-            previous = current;
-            current = future;
-        }
-
-        ListNode *ending = previous;
-
-        for(int i=1;i<k;i++){
+        for(int i=1;i<=count-k;i++){
             ending = ending->next;
-        }
-
-        ListNode *current1 = previous;
-        ListNode *previous1 = nullptr;
-
-        while(current1){
-            ListNode *future1 = current1->next;
-            current1->next = previous1;
-            previous1 = current1;
-            current1 = future1;
         }
 
         swap(starting->val,ending->val);
 
         return head;
+
     }
 };
