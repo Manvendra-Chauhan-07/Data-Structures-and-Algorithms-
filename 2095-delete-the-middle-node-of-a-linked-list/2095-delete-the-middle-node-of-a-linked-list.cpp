@@ -11,36 +11,26 @@
 class Solution {
 public:
     ListNode* deleteMiddle(ListNode* head) {
-
-        if(head->next==nullptr)
-        {
+        
+        if(head==nullptr){
+            return head;
+        }
+        if(head->next==nullptr){
             return nullptr;
         }
 
-        int count=0;
-        ListNode *traverse = head;
-        while(traverse)
-        {
-            count++;
-            traverse=traverse->next;
+        ListNode *previous = nullptr;
+        ListNode *slow = head;
+        ListNode *fast = head;
+
+        while(fast && fast->next){
+            previous = slow;
+            slow = slow->next;
+            fast = fast->next->next;
         }
 
-        count=count/2;
-
-        ListNode *current=head;
-        ListNode *previous=nullptr;
-
-        while(count--)
-        {
-            previous=current;
-            current=current->next;
-
-        }
-
-        previous->next=current->next;
+        previous->next = slow->next;
 
         return head;
-
-        
     }
 };
