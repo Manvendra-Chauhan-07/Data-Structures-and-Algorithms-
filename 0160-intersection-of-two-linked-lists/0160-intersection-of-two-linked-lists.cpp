@@ -13,49 +13,54 @@ public:
         if(headA==nullptr && headB!=nullptr){
             return nullptr;
         }
-        if(headA!=nullptr && headB==nullptr){
+        if(headA!=nullptr && headA==nullptr){
             return nullptr;
         }
 
-        ListNode *connect = headA;
+        int countA = 0;
+        ListNode *A = headA;
 
-        while(connect->next){
-            connect = connect->next;
+        while(A){
+            countA++;
+            A = A->next;
         }
 
-        ListNode *lastNode = connect;
-        connect->next = headB;
+        int countB = 0;
+        ListNode *B = headB;
 
-        ListNode *slow = headA;
-        ListNode *fast = headA;
+        while(B){
+            countB++;
+            B = B->next;
+        }
 
-        while(fast && fast->next){
-            slow = slow->next;
-            fast = fast->next->next;
-
-            if(slow==fast){
-                slow = headA;
-
-                while(slow!=fast){
-                    slow = slow->next;
-                    fast = fast->next;
-                }
-
-                ListNode *answer = slow;
-                
-                ListNode *temp = slow->next;
-
-                while(temp!=lastNode){
-                    temp = temp->next;
-                }
-
-                temp->next = nullptr;
-
-                return answer;
+        if(countA>countB){
+            
+            int ahead = countA-countB;
+            
+            for(int i=1;i<=ahead;i++){
+                headA = headA->next;
             }
+
+        }else{
+            int ahead = countB-countA;
+
+            for(int i=1;i<=ahead;i++){
+                headB = headB->next;
+            }
+
         }
 
-        connect->next = nullptr;
+        while(headA && headB){
+
+            if(headA==headB){
+                return headA;
+            }
+
+            headA=headA->next;
+            headB=headB->next;
+        }
+
         return nullptr;
+
     }
 };
