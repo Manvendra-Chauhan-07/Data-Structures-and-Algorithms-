@@ -9,46 +9,44 @@
 class Solution {
 public:
 
-    ListNode *detectcycle2(ListNode *head, ListNode *fast)
-    {
-        ListNode *slow=head;
-        while(slow!=fast)
-        {
-            slow=slow->next;
-            fast=fast->next;
+    ListNode *checkNode(ListNode *slowCheck,ListNode *slow){
+
+        if(slow==slowCheck){
+            return slow;
         }
-        // while(fast->next!=slow)
-        // {
-        //     fast=fast->next;
-        // }
+
+        while(slow!=slowCheck){
+            slow = slow->next;
+            slowCheck = slowCheck->next;
+        }
 
         return slow;
-
     }
+
     ListNode *detectCycle(ListNode *head) {
         
-        if(head==nullptr)
-        {
+        if(head==nullptr){
+            return head;
+        }
+        if(head->next==nullptr){
             return nullptr;
         }
-        if(head->next==nullptr)
-        {
-            return nullptr;
-        }
 
-        ListNode *slow=head;
-        ListNode *fast=head;
+        ListNode *slow = head;
+        ListNode *fast = head;
+        ListNode *slowCheck = head;
 
-        while(fast && fast->next)
-        {
-            slow=slow->next;
-            fast=fast->next->next;
+        while(fast && fast->next){
 
-            if(slow == fast)
-            {
-                return detectcycle2(head,fast);
+            slow = slow->next;
+            fast = fast->next->next;
+
+            if(slow==fast){ //It implies that cycle Exist.
+                return checkNode(slowCheck,slow); 
             }
+
         }
+
         return nullptr;
     }
 };
