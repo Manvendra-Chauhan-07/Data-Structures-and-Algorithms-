@@ -11,49 +11,52 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
-
-        if(head==nullptr || head->next==nullptr){
+        
+        if(head==nullptr){
+            return;
+        }
+        if(head->next==nullptr){
             return;
         }
 
-        ListNode *slow=head;
-        ListNode *fast=head;
+        ListNode *slow = head;
+        ListNode *fast = head->next;
 
         while(fast && fast->next){
-            slow=slow->next;
-            fast=fast->next->next;
+            slow = slow->next;
+            fast = fast->next->next;
         }
 
-        ListNode *future = slow->next;
+        ListNode *nextofSlow = slow->next;
+        slow->next = nullptr;
 
-        slow->next=nullptr;
+        ListNode *current = nextofSlow;
+        ListNode *previous = nullptr;
 
-        ListNode *current=nullptr;
-        ListNode *previous=nullptr;
-        
-        while(future){
-            current=future;
-            future=future->next;
-            current->next=previous;
-            previous=current;
+        while(current){
+            ListNode *future = current->next;
+            current->next = previous;
+            previous = current;
+            current = future;
         }
 
-        ListNode *start=head;
-        ListNode *end=previous;
+        //second List's Head is previous.
+
+        ListNode *first = head;
+        ListNode *firstTail = head;
+
+        ListNode *second = previous;
+        ListNode *secondTail = previous;
 
 
-        while(end){
-
-            ListNode *startNext=start->next;
-            ListNode *endNext=end->next;
-
-            start->next=end;
-            end->next=startNext;
-
-            start=startNext;
-            end=endNext;
+        while(first && second){
+            ListNode *future = first->next;
+            firstTail->next = second;
+            firstTail = firstTail->next;
+            second = second->next;
+            firstTail->next = future;
+            firstTail = firstTail->next;
+            first = future;
         }
-
-        
     }
 };
