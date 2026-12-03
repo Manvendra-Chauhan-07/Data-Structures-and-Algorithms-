@@ -15,7 +15,6 @@ public:
         if(head==nullptr){
             return true;
         }
-
         if(head->next==nullptr){
             return true;
         }
@@ -28,18 +27,17 @@ public:
             fast = fast->next->next;
         }
 
-        ListNode * future = slow->next;
-
+        ListNode *nextHead = slow->next;
         slow->next = nullptr;
 
-        ListNode *current = nullptr;
+        ListNode *current = nextHead;
         ListNode *previous = nullptr;
 
-        while(future){
-            current = future;
-            future = future->next;
+        while(current){
+            ListNode *future = current->next;
             current->next = previous;
             previous = current;
+            current = future;
         }
 
         ListNode *l1 = head;
@@ -49,17 +47,14 @@ public:
             if(l1->val!=l2->val){
                 return false;
             }
-            l1 = l1->next;
-            l2 = l2->next;
+            l1=l1->next;
+            l2=l2->next;
         }
 
         if(l1==nullptr && l2!=nullptr){
             return true;
         }
         if(l1!=nullptr && l2==nullptr){
-            return true;
-        }
-        if(l1==nullptr && l2==nullptr){
             return true;
         }
 
