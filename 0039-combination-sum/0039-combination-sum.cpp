@@ -3,10 +3,12 @@ public:
 
     void findAnswer(int index, int n, int &sum, vector<int> &candidates, vector<int> &arr, vector<vector<int>> &ans, int target){
         
-        if(index==n){
-            if(sum==target){
-                ans.push_back(arr);
-            }
+        if(index>=n){
+            return;
+        }
+
+        if(sum==target){
+            ans.push_back(arr);
             return;
         }
 
