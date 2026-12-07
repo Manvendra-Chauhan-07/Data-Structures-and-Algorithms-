@@ -12,6 +12,11 @@ public:
             return;
         }
 
+        //little optimization (when we are on such index,afterwards taking all the element, our combination still cant be of size k.)
+        if((n-i+1)<k){
+            return;
+        }
+
         //Here, we will perform take ,not-Take.
 
         //take
