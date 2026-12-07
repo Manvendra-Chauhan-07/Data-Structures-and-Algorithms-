@@ -9,6 +9,7 @@ This Repository contains my DSA problems and their solutions. I use C++ to imple
 | [0026-remove-duplicates-from-sorted-array](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0026-remove-duplicates-from-sorted-array) |
 | [0027-remove-element](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0027-remove-element) |
 | [0033-search-in-rotated-sorted-array](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0033-search-in-rotated-sorted-array) |
+| [0039-combination-sum](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0039-combination-sum) |
 | [0042-trapping-rain-water](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0042-trapping-rain-water) |
 | [0048-rotate-image](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0048-rotate-image) |
 | [0053-maximum-subarray](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0053-maximum-subarray) |
@@ -730,6 +731,7 @@ This Repository contains my DSA problems and their solutions. I use C++ to imple
 ## Backtracking
 |  |
 | ------- |
+| [0039-combination-sum](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0039-combination-sum) |
 | [0077-combinations](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0077-combinations) |
 | [0078-subsets](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0078-subsets) |
 | [0090-subsets-ii](https://github.com/Manvendra-Chauhan-07/DSA/tree/master/0090-subsets-ii) |
