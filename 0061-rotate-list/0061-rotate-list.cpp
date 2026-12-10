@@ -22,10 +22,8 @@ public:
             return head;
         }
 
-        ListNode *traverse = head;
-        
         int count = 0;
-
+        ListNode *traverse = head;
         while(traverse){
             count++;
             traverse = traverse->next;
@@ -36,8 +34,8 @@ public:
         if(k==0){
             return head;
         }
-
-        count = count - k;
+        
+        count = count-k;
 
         ListNode *previous = nullptr;
         ListNode *current = head;
@@ -47,19 +45,16 @@ public:
             current = current->next;
         }
 
+        ListNode *last = current;
+        ListNode *newHead = current;
         previous->next = nullptr;
 
-        ListNode *newHead = current;
-
-        while(newHead->next){
-            newHead = newHead->next;
+        while(last->next){
+            last = last->next;
         }
 
-        newHead->next = head;   
+        last->next = head;
 
-        return current;
-
-        
-
+        return newHead;
     }
 };
