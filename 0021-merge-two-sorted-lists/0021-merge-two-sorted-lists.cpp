@@ -12,48 +12,43 @@ class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
         
-        if(list1==nullptr && list2==nullptr) return nullptr;
+        if(list1==nullptr && list2==nullptr){
+            return list1;
+        }
+        if(list1==nullptr && list2!=nullptr){
+            return list2;
+        }
+        if(list1!=nullptr && list2==nullptr){
+            return list1;
+        }
 
-        if(list1==nullptr && list2!=nullptr) return list2;
+        ListNode dummyNode(-1);
+        ListNode *dummyHead = &dummyNode;
+        ListNode *dummyTail = dummyHead;
 
-        if(list1!=nullptr && list2==nullptr) return list1;
-
-        ListNode *tail1=list1;
-        ListNode *tail2=list2;
-
-        ListNode *temp=new ListNode(-1);
-        ListNode *tailtemp=temp;
-
-        while(tail1!=nullptr && tail2!=nullptr)
-        {
-            if(tail1->val==tail2->val)
-            {
-                tailtemp->next=new ListNode(tail1->val);
-                tail1=tail1->next;
-                tailtemp=tailtemp->next;
-            }
-            else if(tail2->val<tail1->val)
-            {
-                tailtemp->next=new ListNode(tail2->val);
-                tail2=tail2->next;
-                tailtemp=tailtemp->next;
-            }
-            else
-            {
-                tailtemp->next=new ListNode(tail1->val);
-                tail1=tail1->next;
-                tailtemp=tailtemp->next;
+        while(list1 && list2){
+            if(list1->val<=list2->val){
+                dummyTail->next = list1;
+                list1 = list1->next;
+                dummyTail = dummyTail->next;
+                dummyTail->next = nullptr;
+            }else{
+                dummyTail->next = list2;
+                list2 = list2->next;
+                dummyTail = dummyTail->next;
+                dummyTail->next = nullptr;
             }
         }
-        if(tail2!=nullptr)
-        {
-            tailtemp->next=tail2;
+
+        if(list2!=nullptr && list1==nullptr){
+            dummyTail->next = list2;
         }
-        else
-        {
-            tailtemp->next=tail1;
+        if(list2==nullptr && list1!=nullptr){
+            dummyTail->next = list1;
         }
-        
-        return temp->next;
+
+        return dummyHead->next;
+
+
     }
 };
