@@ -1,36 +1,33 @@
 class Solution {
 public:
 
-    void findSubset(int index, int n, vector<int> &nums, vector<int> &arr, vector<vector<int>> &ans){
+    void findAnswer(vector<int> &nums, int index, int size, vector<int> &ans, vector<vector<int>> &answer){
 
-        ans.push_back(arr);
+        answer.push_back(ans);
 
-        for(int i = index;i<n;i++){
-
+        for(int i=index;i<size;i++){
+            
             if(i!=index && nums[i]==nums[i-1]){
                 continue;
             }
 
-            arr.push_back(nums[i]);
+            ans.push_back(nums[i]);
+            findAnswer(nums,i+1,size,ans,answer);
 
-            findSubset(i+1,n,nums,arr,ans);
+            ans.pop_back();
 
-            arr.pop_back();
         }
-
     }
 
     vector<vector<int>> subsetsWithDup(vector<int>& nums) {
         
         sort(nums.begin(),nums.end());
+        int size = nums.size();
+        vector<int> ans;
+        vector<vector<int>> answer;
 
-        vector<vector<int>> ans;
-        vector<int> arr;
-        int n = nums.size();
+        findAnswer(nums,0,size,ans,answer);
 
-
-        findSubset(0,n,nums,arr,ans);
-
-        return ans;
+        return answer;
     }
 };
