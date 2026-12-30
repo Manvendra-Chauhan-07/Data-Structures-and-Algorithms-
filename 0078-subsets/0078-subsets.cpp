@@ -1,29 +1,30 @@
 class Solution {
 public:
 
-    void findingSubset(int index, int n, vector<int> &nums, vector<int> &arr, vector<vector<int>> &ans){
+    void findAnswer(vector<int> &nums, int index, int size, vector<int> &arr, vector<vector<int>> &answer){
 
-        if(index==n){
-            ans.push_back(arr);
+        if(index==size){
+            answer.push_back(arr);
             return;
         }
 
         arr.push_back(nums[index]);
-        findingSubset(index+1,n,nums,arr,ans);
+        findAnswer(nums,index+1,size,arr,answer);
+
         arr.pop_back();
-        findingSubset(index+1,n,nums,arr,ans);
+        findAnswer(nums,index+1,size,arr,answer);
 
     }
 
     vector<vector<int>> subsets(vector<int>& nums) {
         
-        vector<vector<int>> ans;
+        int size = nums.size();
         vector<int> arr;
+        vector<vector<int>> answer;
 
-        int n = nums.size();
+        findAnswer(nums,0,size,arr,answer);
 
-        findingSubset(0,n,nums,arr,ans);
+        return answer;
 
-        return ans;
     }
 };
