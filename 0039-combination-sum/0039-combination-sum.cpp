@@ -1,40 +1,39 @@
 class Solution {
 public:
 
-    void findAnswer(int index, int n, int &sum, vector<int> &candidates, vector<int> &arr, vector<vector<int>> &ans, int target){
-        
-        if(index>=n){
-            return;
-        }
+    void findAnswer(vector<int> &candidates, int target, int index, int size, vector<int> &arr, vector<vector<int>> &answer, int &sum){
 
-        if(sum==target){
-            ans.push_back(arr);
+        if(index==size){
+            if(sum==target){
+                answer.push_back(arr);
+                return;
+            }
             return;
         }
 
         if(sum>target){
             return;
         }
-
+        
         arr.push_back(candidates[index]);
-        sum = sum + candidates[index];
-        findAnswer(index,n,sum,candidates,arr,ans,target);
+        sum = sum+candidates[index];
+        findAnswer(candidates,target,index,size,arr,answer,sum);
 
         arr.pop_back();
-        sum = sum - candidates[index];
-        findAnswer(index+1,n,sum,candidates,arr,ans,target);
+        sum = sum-candidates[index];
+        findAnswer(candidates,target,index+1,size,arr,answer,sum);
 
     }
 
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
         
+        int size = candidates.size();
         vector<int> arr;
-        vector<vector<int>> ans;
-        int n = candidates.size();
-        int sum = 0;
+        vector<vector<int>> answer;
+        int sum=0;
 
-        findAnswer(0,n,sum,candidates,arr,ans,target);
+        findAnswer(candidates,target,0,size,arr,answer,sum);
 
-        return ans;
+        return answer;
     }
 };
