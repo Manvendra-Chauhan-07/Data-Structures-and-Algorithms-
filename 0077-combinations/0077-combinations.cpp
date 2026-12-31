@@ -1,42 +1,32 @@
 class Solution {
 public:
 
-    void findAnswer(int i, int n, int k, vector<int> &arr, vector<vector<int>> &ans){
+    void findAnswer(int value, int k, vector<int> &ans, vector<vector<int>> &answer, int n){
 
         if(k==0){
-            ans.push_back(arr);
+            answer.push_back(ans);
             return;
         }
 
-        if(i>n){
+        if(value>n){
             return;
         }
 
-        //little optimization (when we are on such index,afterwards taking all the element, our combination still cant be of size k.)
-        if((n-i+1)<k){
-            return;
-        }
+        ans.push_back(value);
+        findAnswer(value+1,k-1,ans,answer,n);
 
-        //Here, we will perform take ,not-Take.
-
-        //take
-        arr.push_back(i);
-        findAnswer(i+1,n,k-1,arr,ans); 
-
-        //not-Take
-        arr.pop_back();
-        findAnswer(i+1,n,k,arr,ans);
+        ans.pop_back();
+        findAnswer(value+1,k,ans,answer,n);
 
     }
 
     vector<vector<int>> combine(int n, int k) {
         
-        vector<vector<int>> ans;
-        vector<int> arr;
+        vector<int> ans;
+        vector<vector<int>> answer;
 
-        findAnswer(1,n,k,arr,ans);
+        findAnswer(1,k,ans,answer,n);
 
-        return ans;
-
+        return answer;
     }
 };
